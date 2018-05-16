@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="INFO">
+    <Appenders>
+        <!--Application Logs-->
+        <RollingFile name="applicationLogs"
+                     fileName="${sys:java.io.tmpdir}/RezeptApp/logs/application.log"
+                     filePattern="logs\applicationLogs-%i.log"
+                     ignoreExceptions="false">
+            <PatternLayout pattern="[%highlight{%-5level}] %d{DEFAULT} %c{1}.%M() - %msg%n%throwable{short.lineNumber}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
+
+        <!--DAO Logs-->
+        <RollingFile name="daoLogs"
+                     fileName="${sys:java.io.tmpdir}/RezeptApp/logs/dao.log"
+                     filePattern="logs\daoLogs-%i.log"
+                     ignoreExceptions="false">
+            <PatternLayout pattern="[%highlight{%-5level}] %d{DEFAULT} %c{1}.%M() - %msg%n%throwable{short.lineNumber}"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="10 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="5"/>
+        </RollingFile>
+
+        <!--Info Logs-->
+        <Console name="STDOUT" target="SYSTEM_OUT">
+            <PatternLayout pattern="[%highlight{%-5level}] %d{DEFAULT} %c{1}.%M() - %msg%n%throwable{short.lineNumber}"/>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="app" level="warn">
+            <AppenderRef ref="applicationLogs"/>
+        </Logger>
+        <Logger name="dao" level="error">
+            <AppenderRef ref="daoLogs"/>
+        </Logger>
+        <Root level="all">
+            <AppenderRef ref="STDOUT"/>
+        </Root>
+    </Loggers>
+
+</Configuration>

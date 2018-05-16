@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <title>##Schulprojekt</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../res/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../res/css/main.css">
+</head>
+
+
+<body class="detailpage">
+<div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <header class="masthead mb-auto">
+        <div class="inner">
+            <h3 class="masthead-brand">##Logo</h3>
+            <nav class="nav nav-masthead justify-content-center">
+                <a class="nav-link" href="search.html">##Home</a>
+                <a class="nav-link" href="recipelist.html">##All Recipes</a>
+                <a class="nav-link" href="recipeupload.html">##Upload</a>
+                <select class="selectpicker" data-width="fit">
+                    <option data-content='<span class="flag-icon flag-icon-de"></span> Deutsch'>##Deutsch</option>
+                    <option data-content='<span class="flag-icon flag-icon-us"></span> English'>##English</option>
+                    <option data-content='<span class="flag-icon flag-icon-mx"></span> Español'>##Español</option>
+                </select>
+            </nav>
+        </div>
+    </header>
+
+
+    <main role="main" class="inner">
+        <h1 class="cover-heading">##Recipe</h1>
+        <p class="lead">¡##Buen provecho!</p><br>
+        
+        <h3 th:text="${recipeForm.recipeName}" class="float-left">##Tacos de picadillo</h3>
+        <img src="../../res/img/icons/edit.png" id="recipe_btn_edit" class="action-icons float-right">
+        <img src="../../res/img/icons/trash.png" id="recipe_btn_remove" class="action-icons float-right">
+        
+        <img th:src="${recipeForm.imgUrl}"
+             class="food"
+             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+        <div class="ingredients">
+            <label>##Ingredients</label>
+            <ul th:each="ingredient : ${recipeForm.ingredients}">
+                <li th:text="${ingredient.amount + ' ' + ingredient.ingredient}">Schnitzel</li>
+            </ul>
+        </div>
+
+        <div class="preparation">
+            <label>##Preparation</label>
+            <p th:text="${recipeForm.preparation}">##Backofen auf 180 Grad vorheizen. Öl in einer großen Pfanne
+                erhitzen. Zwiebel bei geringer Hitze weich,
+                aber nicht braun werden lassen. Knoblauch zugeben, 1 Minute mitbraten. Chilipulver, Paprikapulver,
+                Kreuzkümmel, Koriander, Oregano, Zucker und 1 TL Salz einrühren. Bei mittlerer Hitze 3-4 Minuten
+                dünsten. Auf höchste Stufe schalten, Fleisch zugeben und bräunen. Ca. 3 EL Wasser zugeben, die Pfanne
+                sollte so heiß sein, dass die meiste Flüssigkeit verdunstet. Mischung 5-10 Minuten ständig rühren. Wenn
+                das Fleisch anhaftet, etwas mehr Wasser zugeben.<br>
+                Tacoschalen 5 Minuten im Ofen erwärmen. Fleisch mit den Schalen, Eisbergsalat, Cheddar und Tomatensalsa
+                auf den Tisch stellen, so dass jeder seine Tacoschale selbst füllen kann. </p>
+        </div>
+    </main>
+
+    <footer class="mastfoot mt-auto">
+        <div class="inner">
+            <p>##Schulprojekt 2018</p>
+        </div>
+    </footer>
+    <script src="../../res/js/bootstrap.min.js"></script>
+    <script src="../../res/js/jquery.min.js"></script>
+    <script src="../../res/js/main.js"></script>
+</div>
+</body>
+</html>

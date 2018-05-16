@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>##Schulprojekt</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../res/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../res/css/main.css">
+</head>
+
+
+<body>
+<div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <header class="masthead mb-auto">
+        <div class="inner">
+            <h3 class="masthead-brand">##Logo</h3>
+            <nav class="nav nav-masthead justify-content-center">
+                <a class="nav-link" href="search.html">##Home</a>
+                <a class="nav-link" href="recipelist.html">##All Recipes</a>
+                <a class="nav-link active" href="recipeupload.html">##Upload</a>
+                <select class="selectpicker" data-width="fit">
+                    <option data-content='<span class="flag-icon flag-icon-de"></span> Deutsch'>##Deutsch</option>
+                    <option data-content='<span class="flag-icon flag-icon-us"></span> English'>##English</option>
+                    <option data-content='<span class="flag-icon flag-icon-mx"></span> Español'>##Español</option>
+                </select>
+            </nav>
+        </div>
+    </header>
+
+
+    <main layout:fragment="content" role="main" class="inner">
+
+        <h1 class="cover-heading">##Recipes</h1>
+        <p class="lead">##Share your recipes!</p><br><br><br><br>
+        <h2>##Upload Recipe</h2>
+        <form th:object="${recipeForm}"
+              th:action="@{/recipe/create}"
+              method="post">
+            <label for="recipeName">##Recipename:</label><br>
+            <input th:field="*{recipeName}"
+                   id="recipeName"
+                   name="recipeName"
+                   type="text"><br><br>
+            <label for="imgUrl">##Photo:</label> <br>
+            <input th:field="*{imgUrl}"
+                   id="imgUrl"
+                   name="imgUrl"
+                   type="text"><br><br>
+            <label>##Ingredients:</label><br>
+            <div id="ingredient_container">
+                <div id="0">
+                    <input th:field="${recipeForm.ingredients[0].amount}"
+                           id="ingredients0.amount"
+                           name="ingredients[0].amount"
+                           type="text"
+                           placeholder="##Amount">
+                    <input th:field="${recipeForm.ingredients[0].ingredient}"
+                           id="ingredients0.ingredient"
+                           name="ingredients[0].ingredient"
+                           type="text"
+                           placeholder="##Ingredient">
+                </div>
+            </div>
+            <span id="ingredient_btn_add"> <img src="../../res/img/icons/add.png" alt="Add"> </span>
+            <br><br>
+            <br>
+            <label for="preparation">##Preparation:</label>
+            <br>
+            <textarea th:field="*{preparation}"
+                      id="preparation"
+                      name="preparation"
+                      rows="4"
+                      cols="50"></textarea>
+            <br>
+            <br>
+            <label for="description">##Description:</label>
+            <br>
+            <textarea th:field="*{description}"
+                      id="description"
+                      name="description"
+                      rows="4"
+                      cols="50"></textarea>
+            <br>
+            <br>
+            <input type="submit" value="Submit" class="btn btn-md btn-secondary">
+        </form>
+    </main>
+
+    <footer class="mastfoot mt-auto">
+        <div class="inner">
+            <p>##Schulprojekt 2018</p>
+        </div>
+    </footer>
+    <script src="../../res/js/bootstrap.min.js"></script>
+    <script src="../../res/js/jquery.min.js"></script>
+    <script src="../../res/js/main.js"></script>
+</div>
+</body>
+
+</html>

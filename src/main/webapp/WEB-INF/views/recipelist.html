@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/default}">
+<head>
+    <title th:text="#{nav.allRecipes}"></title>
+</head>
+
+<body>
+<div layout:fragment="content"
+     class="allrecipes">
+    <main role="main" class="inner">
+        <h1 th:text="#{list.heading}" class="cover-heading">##Find something for you!</h1>
+        <p th:text="#{list.lead}" class="lead">##and enjoy...</p><br>
+
+        <th:block th:unless="${#lists.isEmpty(recipePreviews)}">
+            <h2 th:text="#{list.secondHeading}">Recipes</h2>
+            <p th:if="${recipePreviews.size()==1}" th:text="#{list.resultsize.singular(${#numbers.formatDecimal(timeElapsed, 1, 2)})}">## 1 recipe found!</p>
+            <p th:if="${recipePreviews.size()>1}" th:text="#{list.resultsize.plural(${recipePreviews.size()}, ${timeElapsed})}">## 402 recipes found!</p>
+            <th:block th:replace="/fragments :: recipePreview"></th:block>
+        </th:block>
+
+        <th:block th:if="${#lists.isEmpty(recipePreviews)}">
+            <h1 th:text="#{list.no.recipes.found}">Keine Rezepte gefunden</h1>
+        </th:block>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/default}">
+<head>
+    <title th:text="#{nav.home}"></title>
+</head>
+<body>
+<main layout:fragment="content" role="main" class="inner">
+    <br>
+    <br>
+    <br>
+    <h1 th:text="#{search.welcome}" class="cover-heading">##Welcome!</h1>
+    <p th:text="#{search.perfectRecipe}" class="lead">##Find your perfect recipe!</p>
+    <br>
+    <br>
+    <br>
+    <h2 th:text="#{search.findRecipe}" class="mb-3">##Find your recipe!</h2>
+    <p th:text="#{search.instruction}"></p>
+    <form th:fragment="searchForm"
+          th:object="${searchForm}"
+          class="form-inline"
+          method="post">
+        <div class="form-row">
+            <input th:field="*{searchTerm}"
+                   class="form-control ml-2 mr-3"
+                   type="text"
+                   name="find"
+                   placeholder="Hackfleisch, Käse, Bacon"
+                   required pattern=".*\S+.*">
+            <input type="submit"
+                   class="btn btn-md btn-secondary"
+                   th:value="#{search.submit}"
+                   value="Submit">
+        </div>
+    </form>
+</main>
+</body>
+</html>

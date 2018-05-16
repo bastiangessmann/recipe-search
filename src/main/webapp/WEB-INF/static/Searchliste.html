@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+>
+<head>
+    <title>##Schulprojekt</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../../res/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../../res/css/main.css">
+</head>
+
+
+<body class="allrecipes">
+<div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <header class="masthead mb-auto">
+        <div class="inner">
+            <h3 class="masthead-brand">##Logo</h3>
+            <nav class="nav nav-masthead justify-content-center">
+                <a class="nav-link active" href="search.html">##Home</a>
+                <a class="nav-link" href="recipelist.html">##All Recipes</a>
+                <a class="nav-link" href="recipeupload.html">##Upload</a>
+                <select class="selectpicker" data-width="fit">
+                    <option data-content='<span class="flag-icon flag-icon-de"></span> Deutsch'>##Deutsch</option>
+                    <option data-content='<span class="flag-icon flag-icon-us"></span> English'>##English</option>
+                    <option data-content='<span class="flag-icon flag-icon-mx"></span> Español'>##Español</option>
+                </select>
+            </nav>
+        </div>
+    </header>
+
+
+    <main role="main" class="inner">
+        <h1 class="cover-heading">##Find something for you!</h1>
+        <p class="lead">##and enjoy...</p><br>
+        <form action="">
+            <input type="text" name="find"> <input type="submit" value="Submit">
+        </form><br>
+        <p>## 402 Recipes found!<br><br>
+        <h2>Recipes</h2>
+
+        <section th:each="recipePreviewModel : ${recipePreviews}">
+            <a th:href="@{'/recipe/'+${#strings.replace(recipePreviewModel.recipeName, ' ', '_')}(recipeId=${recipePreviewModel.recipeId})}"
+               href="recipedetailpage.html">
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <img class="food"
+                             th:src="${recipePreviewModel.imgUrl}"
+                             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <h2 th:text="${recipePreviewModel.recipeName}">##Tacos de picadillo</h2>
+                        <p th:text="${recipePreviewModel.recipeDescription}">##Ein leckerer Taco</p>
+                    </div>
+                </div>
+            </a>
+            <hr>
+            <a th:href="@{'/recipe/'+${#strings.replace(recipePreviewModel.recipeName, ' ', '_')}(recipeId=${recipePreviewModel.recipeId})}"
+               href="recipedetailpage.html">
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <img class="food"
+                             th:src="${recipePreviewModel.imgUrl}"
+                             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <h2 th:text="${recipePreviewModel.recipeName}">##Tacos de picadillo</h2>
+                        <p th:text="${recipePreviewModel.recipeDescription}">##Ein leckerer Taco</p>
+                    </div>
+                </div>
+            </a>
+            <hr>
+            <a th:href="@{'/recipe/'+${#strings.replace(recipePreviewModel.recipeName, ' ', '_')}(recipeId=${recipePreviewModel.recipeId})}"
+               href="recipedetailpage.html">
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <img class="food"
+                             th:src="${recipePreviewModel.imgUrl}"
+                             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <h2 th:text="${recipePreviewModel.recipeName}">##Tacos de picadillo</h2>
+                        <p th:text="${recipePreviewModel.recipeDescription}">##Ein leckerer Taco</p>
+                    </div>
+                </div>
+            </a>
+            <hr>
+            <a th:href="@{'/recipe/'+${#strings.replace(recipePreviewModel.recipeName, ' ', '_')}(recipeId=${recipePreviewModel.recipeId})}"
+               href="recipedetailpage.html">
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <img class="food"
+                             th:src="${recipePreviewModel.imgUrl}"
+                             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <h2 th:text="${recipePreviewModel.recipeName}">##Tacos de picadillo</h2>
+                        <p th:text="${recipePreviewModel.recipeDescription}">##Ein leckerer Taco</p>
+                    </div>
+                </div>
+            </a>
+            <hr>
+            <a th:href="@{'/recipe/'+${#strings.replace(recipePreviewModel.recipeName, ' ', '_')}(recipeId=${recipePreviewModel.recipeId})}"
+               href="recipedetailpage.html">
+                <div class="row">
+                    <div class="col-6 col-md-4">
+                        <img class="food"
+                             th:src="${recipePreviewModel.imgUrl}"
+                             src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <h2 th:text="${recipePreviewModel.recipeName}">##Tacos de picadillo</h2>
+                        <p th:text="${recipePreviewModel.recipeDescription}">##Ein leckerer Taco</p>
+                    </div>
+                </div>
+            </a>
+            <hr>
+        </section>
+
+    </main>
+
+    <footer class="mastfoot mt-auto">
+        <div class="inner">
+            <p>##Schulprojekt 2018</p>
+        </div>
+    </footer>
+    <script src="../../res/js/bootstrap.min.js"></script>
+    <script src="../../res/js/jquery.min.js"></script>
+    <script src="../../res/js/main.js"></script>
+</div>
+</body>
+</html>

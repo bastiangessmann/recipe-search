@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      th:lang="${#locale.toLanguageTag()}">
+
+    <head>
+        <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE" th:text="#{app.title}">Rezeptsuche</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+        <meta name="ctx" th:content="${#httpServletRequest.getContextPath()}">
+        <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.1.0/css/bootstrap.min.css}">
+        <link rel="stylesheet" th:href="@{/res/css/main.css}">
+        <link rel="icon" th:href="@{/res/img/icons/favicon.ico}" sizes="16x16">
+    </head>
+
+    <body>
+        <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+            <th:block layout:fragment="header">
+                <!--/* Header */-->
+                <header class="masthead">
+                    <div class=" row inner">
+                        <div class="col-md-4">
+                            <a th:href="@{/}">
+                                <img th:src="@{/res/img/logo.jpg}" src="../../../res/img/logo.jpg" alt="Logo" height="69"
+                                     width="200">
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+                            <nav class="nav nav-masthead justify-content-center mt-2">
+                                <a th:text="#{nav.home}" class="nav-link" th:href="@{/search}" href="#">##Home</a>
+                                <a th:text="#{nav.allRecipes}" class="nav-link" th:href="@{/recipelist}" href="#">##All
+                                    Recipes
+                                </a>
+                                <a th:text="#{nav.upload}" class="nav-link" th:href="@{/recipe/create}" href="#">##Upload</a>
+                                <div id="langPicker">
+                                    <img class="langpicker flag-icon-de language-flag"
+                                         th:src="@{/res/img/icons/language/de.png}"
+                                         src="../../../res/img/icons/language/de.png"
+                                         th:alt="#{nav.lang.de}"
+                                         alt="German"
+                                         data-lang="?lang=de">
+                                    <img class="langpicker flag-icon-uk language-flag"
+                                         th:src="@{/res/img/icons/language/uk.png}"
+                                         src="../../../res/img/icons/language/uk.png"
+                                         th:alt="#{nav.lang.en}"
+                                         alt="English"
+                                         data-lang="?lang=en">
+                                    <img class="langpicker flag-icon-es language-flag"
+                                         th:src="@{/res/img/icons/language/es.png}"
+                                         src="../../../res/img/icons/language/es.png"
+                                         th:alt="#{nav.lang.es}"
+                                         alt="Espanol"
+                                         data-lang="?lang=es">
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                </header>
+            </th:block>
+
+            <!--/* Content */-->
+            <th:block layout:fragment="content"></th:block>
+
+            <!--/* Footer */-->
+            <footer layout:fragment="footer" class="mastfoot mt-auto">
+                <div class="inner">
+                    <p th:text="#{nav.schoolproject}">##Schulprojekt 2018</p>
+                </div>
+            </footer>
+
+            <!--/* Scripts */-->
+            <th:block th:fragment="baseScripts">
+                <script type="text/javascript" th:src="@{/webjars/bootstrap/4.1.0/js/bootstrap.min.js}"></script>
+                <script type="text/javascript" th:src="@{/webjars/jquery/3.3.1/jquery.min.js}"></script>
+                <script type="text/javascript" th:src="@{/res/js/blazy.min.js}"></script>
+                <script type="text/javascript" th:src="@{/res/js/main.js}"></script>
+            </th:block>
+        </div>
+    </body>
+</html>

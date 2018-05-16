@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+<head>
+    <title th:text="${recipe.recipeName}"></title>
+</head>
+
+<body>
+<div layout:fragment="content"
+     class="detailpage">
+    <!--/*@thymesVar id="recipe" type="de.schulprojekt.mvc.model.RecipeModel"*/-->
+    <main role="main" class="inner">
+        <h1 th:text="#{detailpage.recipe}" class="cover-heading">##Recipe</h1>
+        <p th:text="#{detailpage.enjoyYourMeal}" class="lead">¡##Buen provecho!</p>
+
+        <div>
+            <h3 th:text="${recipe.recipeName}" class="float-left">##Tacos de picadillo</h3>
+            <a th:href="@{'/recipe/edit/' + ${recipe.id}}">
+                <img th:src="@{/res/img/icons/edit.png}"
+                     src="../../res/img/icons/edit.png"
+                     id="recipe_btn_edit"
+                     class="action-icons float-right">
+            </a>
+            <img th:data-url="@{'/recipe/delete/' + ${recipe.id}}"
+                 th:data-text="#{detailpage.remove.text}"
+                 th:src="@{/res/img/icons/trash.png}"
+                 src="../../res/img/icons/trash.png"
+                 id="recipe_btn_remove"
+                 class="action-icons float-right">
+            <br>
+        </div>
+
+        <div>
+            <br>
+            <img th:unless="${recipe.imgUrl == null}" th:src="${recipe.imgUrl}"
+                 class="food"
+                 src="https://thecakechica.com/wp-content/uploads/2016/04/1-Picadillo-Tacos-for-WEB.jpg">
+            <img th:if="${recipe.imgUrl == null}"
+                 th:src="@{/res/img/no_image.svg}"
+                 src="../../res/img/no_image.svg">
+        </div>
+        <br>
+        <div th:unless="${#lists.isEmpty(recipe.ingredients)}" class="ingredients">
+            <h4 th:text="#{detailpage.ingredients}">##Ingredients</h4>
+            <ul th:each="ingredient : ${recipe.ingredients}">
+                <li th:text="${ingredient.amount + ' ' + ingredient.ingredient}"></li>
+            </ul>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(recipe.preparation)}" class="preparation">
+            <h4 th:text="#{detailpage.preparation}">##Preparation</h4>
+            <p th:text="${recipe.preparation}">##Backofen auf 180 Grad vorheizen. Öl in einer großen Pfanne
+                erhitzen. Zwiebel bei geringer Hitze weich,
+                aber nicht braun werden lassen. Knoblauch zugeben, 1 Minute mitbraten. Chilipulver, Paprikapulver,
+                Kreuzkümmel, Koriander, Oregano, Zucker und 1 TL Salz einrühren. Bei mittlerer Hitze 3-4 Minuten
+                dünsten. Auf höchste Stufe schalten, Fleisch zugeben und bräunen. Ca. 3 EL Wasser zugeben, die Pfanne
+                sollte so heiß sein, dass die meiste Flüssigkeit verdunstet. Mischung 5-10 Minuten ständig rühren. Wenn
+                das Fleisch anhaftet, etwas mehr Wasser zugeben.<br>
+                Tacoschalen 5 Minuten im Ofen erwärmen. Fleisch mit den Schalen, Eisbergsalat, Cheddar und Tomatensalsa
+                auf den Tisch stellen, so dass jeder seine Tacoschale selbst füllen kann. </p>
+        </div>
+
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/default}">
+<head></head>
+<body>
+
+<div layout:fragment="content">
+    <h1 th:text="#{error.internalerror.heading}" class="cover-heading">##Error 404</h1>
+    <p th:text="#{error.internalerror.message}" class="lead">##NOT FOUND!</p><br><br>
+    <h1 th:text="${exception}"></h1>
+</div>
+</body>
+</html>

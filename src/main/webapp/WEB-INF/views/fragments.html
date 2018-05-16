@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head></head>
+
+<body>
+
+<!--/*@thymesVar id="recipeForm" type="de.schulprojekt.mvc.model.RecipeForm"*/-->
+<th:block th:fragment="recipeForm"
+          th:object="${recipeForm}">
+    <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
+        <p th:text="#{error.recipeform.alertbox}"></p>
+    </div>
+
+
+    <div class="form-row">
+        <div class="col-md-6 mb-3">
+            <label for="recipeName" class="required" th:text="#{upload.recipeName}">##Recipename:</label>
+            <input th:field="*{recipeName}" class="form-control" th:errorClass="${'is-invalid'}" id="recipeName" name="recipeName" type="text" required pattern=".*\S+.*">
+            <div th:if="${#fields.hasErrors('recipeName')}"
+                 th:errors="*{recipeName}"
+                 class="text-warning">
+                Error!
+            </div>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="col-md-6 mb-3">
+            <label th:text="#{upload.photo}" for="imgUrl">##Photo:</label>
+            <input th:field="*{imgUrl}" class="form-control" th:errorClass="${'is-invalid'}" id="imgUrl" name="imgUrl" type="text">
+            <div th:if="${#fields.hasErrors('imgUrl')}"
+                 th:errors="*{imgUrl}"
+                 class="text-warning">
+                Error!
+            </div>
+        </div>
+    </div>
+
+    <label class="required" th:text="#{upload.ingredients}"></label>
+    <div th:fragment="recipeFormIngredients" id="ingredient_container">
+        <!--/*@thymesVar id="recipeForm" type="de.schulprojekt.mvc.model.RecipeForm"*/-->
+        <div th:each="ingredient, iter : ${recipeForm.ingredients}" th:id="${'row' + iter.index}" class="form-row ingredient-row">
+            <div class="col-md-3">
+                <input th:field="${recipeForm.ingredients[__${iter.index}__].amount}"
+                       class="form-control required ingredient-amount"
+                       th:errorClass="${'is-invalid'}"
+                       type="text"
+                       th:placeholder="#{upload.ingredients.amount.placeholder}"
+                       placeholder="##Amount"
+                       required pattern=".*\S+.*">
+                <div th:if="${#fields.hasErrors('ingredients['+iter.index+'].amount')}"
+                     th:errors="${recipeForm.ingredients[__${iter.index}__].amount}"
+                     class="text-warning mb-3 ml-2">
+                    Error!
+                </div>
+            </div>
+            <div class="col-md-3">
+                <input th:field="${recipeForm.ingredients[__${iter.index}__].ingredient}"
+                       class="form-control required ingredient-ingredient"
+                       th:errorClass="${'is-invalid'}"
+                       type="text"
+                       th:placeholder="#{upload.ingredients.ingredient.placeholder}"
+                       placeholder="##Ingredient"
+                       required pattern=".*\S+.*">
+                <div th:if="${#fields.hasErrors('ingredients['+iter.index+'].ingredient')}"
+                     th:errors="${recipeForm.ingredients[__${iter.index}__].ingredient}"
+                     class="text-warning mb-3 ml-2">
+                    Error!
+                </div>
+            </div>
+            <div class="col-md-3">
+                <img style="margin: 5px!important;"
+                     th:src="@{/res/img/icons/trash.png}"
+                     th:data-error-message="#{error.edit.recipe.cannot.delete.last.ingredient}"
+                     class="ingredient_btn_rm"
+
+                     alt="Remove">
+            </div>
+        </div>
+    </div>
+    <span class="ingredient_btn_add">
+                <img th:src="@{/res/img/icons/add.png}"
+                     src="../../res/img/icons/add.png"
+                     alt="Add">
+            </span>
+
+    <br>
+    <br>
+
+    <div class="form-row">
+        <div class="col-md-9">
+            <label for="preparation" th:text="#{upload.preparation}">##Preparation:</label>
+            <textarea th:field="*{preparation}"
+                      class="form-control"
+                      id="preparation"
+                      name="preparation"
+                      rows="4"
+                      cols="50"
+                      required
+                      pattern=".*\S+.*">
+                </textarea>
+            <div th:if="${#fields.hasErrors('preparation')}"
+                 th:errors="*{preparation}"
+                 class="text-warning">
+                Error!
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="form-row">
+        <div class="col-md-9">
+            <label for="description" th:text="#{upload.description}">##Description:</label>
+            <textarea th:field="*{description}"
+                      class="form-control"
+                      id="description"
+                      name="description"
+                      rows="4"
+                      cols="50">
+                </textarea>
+            <div th:if="${#fields.hasErrors('description')}"
+                 th:errors="*{description}"
+                 class="text-warning">
+                Error!
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <input type="submit"
+           class="btn btn-md btn-secondary"
+           th:value="#{upload.submit}"
+           value="Submit">
+</th:block>
+
+
+<!--/*@thymesVar id="recipePreviews" type="java.util.List<de.schulprojekt.mvc.model.RecipePreviewModel>"*/-->
+<!--/*@thymesVar id="recipePreview" type="de.schulprojekt.mvc.model.RecipePreviewModel"*/-->
+<!--/*@thymesVar id="appUtils" type="de.schulprojekt.utils.AppUtils"*/-->
+<div th:fragment="recipePreview"
+     th:each="recipePreview, iter : ${recipePreviews}">
+    <a th:href="@{${appUtils.buildRecipeUrl(recipePreview.recipeId, recipePreview.recipeName)}}"
+       href="recipedetailpage.html"
+       class="remove-underline">
+        <div class="row recipe-preview">
+            <div class="col-6 col-md-4">
+                <div th:if="${iter.index >= 5}" class="loading">
+                    <img class="b-lazy img-thumbnail"
+                         src=data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==
+                         th:data-src="${recipePreview.imgUrl != null} ? ${recipePreview.imgUrl} : @{/res/img/no_image.svg}"
+                         th:title="${recipePreview.getRecipeName()}"
+                         th:alt="${recipePreview.getRecipeName()}"/>
+                </div>
+                <img th:if="${iter.index < 5}"
+                     class="img-thumbnail"
+                     th:src="${recipePreview.imgUrl != null} ? ${recipePreview.imgUrl} : @{/res/img/no_image.svg}"
+                     th:title="${recipePreview.getRecipeName()}"
+                     th:alt="${recipePreview.getRecipeName()}"/>
+            </div>
+            <div class="col-12 col-md-8">
+                <h4 th:text="${recipePreview.recipeName}">##Tacos de picadillo</h4>
+                <p th:text="${recipePreview.recipeDescription}">##Ein leckerer Taco</p>
+            </div>
+        </div>
+    </a>
+    <hr>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{layout/default}">
+<head>
+    <title th:text="#{search.submit}"></title>
+</head>
+
+<body>
+<div layout:fragment="content"
+     class="allrecipes">
+
+    <!--/*@thymesVar id="recipePreviews" type="java.util.List<de.schulprojekt.mvc.model.RecipePreviewModel>"*/-->
+    <th:block th:unless="${#lists.isEmpty(recipePreviews)}">
+        <main role="main" class="inner">
+            <h1 th:text="#{searchResult.findSomething}" class="cover-heading">##Find something for you!</h1>
+            <p th:text="#{searchResult.enjoy}" class="lead">##and enjoy...</p><br>
+            <form th:replace="/search :: searchForm" action="">
+                <input type="text" name="find"> <input type="submit" value="Submit">
+            </form>
+            <br>
+            <p th:if="${recipePreviews.size()==1}" th:text="#{searchResult.results.singular(${recipePreviews.size()}, ${timeElapsed}, ${searchForm.searchTerm})}">## 402 Recipes found!</p>
+            <p th:if="${recipePreviews.size()>1}" th:text="#{searchResult.results.plural(${recipePreviews.size()}, ${timeElapsed}, ${searchForm.searchTerm})}">## 402 Recipes found!</p>
+            <br>
+            <br>
+
+            <h2 th:text="#{searchResult.recipes}">Recipes</h2>
+            <th:block th:replace="/fragments :: recipePreview"></th:block>
+
+        </main>
+    </th:block>
+
+    <th:block th:if="${#lists.isEmpty(recipePreviews)}">
+        <main role="main" class="inner">
+            <h1 th:text="#{searchResult.results.empty(${searchForm.searchTerm})}" class="cover-heading">## No
+                Recipe was found!</h1>
+            <p th:text="#{searchResult.searchNew}" class="lead">##Search for a new one: </p><br><br>
+            <form th:replace="/search :: searchForm" action="">
+                <input type="text" name="find"> <input type="submit" value="Submit">
+            </form>
+        </main>
+    </th:block>
+</div>
+</body>
+</html>
